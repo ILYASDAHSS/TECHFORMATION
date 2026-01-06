@@ -1,11 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import React from "react";
+import { Link } from "react-router-dom";
 import DEV from "../assets/web_dev.webp";
-import Mobile from "../assets/m_Dev.webp";
+import Mobile from "../assets/m_DEV.webp";
 import Graphic from "../assets/G_D.webp";
 import UX from "../assets/UIUX.webp";
 import JS from "../assets/js.webp";
+
 export default function Home() {
+  const [billingCycle, setBillingCycle] = useState("monthly");
   useEffect(() => {
     const el = document.getElementById("typeText");
     const text = el.innerText;
@@ -30,7 +33,7 @@ export default function Home() {
         className="absolute inset-0 w-full h-full object-cover -z-20"
         preload="none"
         loading="lazy"
-        poster="" 
+        poster=""
       >
         <source src="/background.mp4" type="video/mp4" />
         Your browser does not support the video tag.
@@ -328,7 +331,9 @@ export default function Home() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="text-center mb-6 sm:mb-8">
-            <h1 className="font-bold text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-3">Benefits</h1>
+            <h1 className="font-bold text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-3">
+              Benefits
+            </h1>
             <p className="text-gray-600 max-w-3xl mx-auto text-xs sm:text-sm px-4">
               Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quasi
               exercitationem vitae at recusandae hic rem aperiam numquam. Sit ea
@@ -419,7 +424,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 bg-white">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 sm:mb-12 gap-4">
             <div>
-              <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl mb-3 sm:mb-4">Our Courses</h1>
+              <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl mb-3 sm:mb-4">
+                Our Courses
+              </h1>
               <p className="text-gray-600 max-w-2xl text-sm sm:text-base">
                 Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam
                 eget elit id imperdiet et. Cras eu sit dignissim lorem nibh et.
@@ -434,16 +441,28 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br ">
-                <img src={DEV} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={DEV}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">4 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Beginner</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    4 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Beginner
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
-                  <h3 className="text-lg sm:text-xl font-bold">Web Design Fundamentals</h3>
-                  <span className="text-xs sm:text-sm text-gray-600">By DAHSS ILYAS</span>
+                  <h3 className="text-lg sm:text-xl font-bold">
+                    Web Design Fundamentals
+                  </h3>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    By DAHSS ILYAS
+                  </span>
                 </div>
                 <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                   Learn the fundamentals of web design, including HTML, CSS, and
@@ -458,12 +477,20 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br from-blue-100 to-indigo-100">
-                <img src={UX} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={UX}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">6 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Intermediate</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    6 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Intermediate
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
                   <h3 className="text-lg sm:text-xl font-bold">UI/UX Design</h3>
@@ -484,16 +511,28 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br from-green-100 to-emerald-100">
-                <img src={Mobile} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={Mobile}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">8 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Intermediate</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    8 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Intermediate
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
-                  <h3 className="text-lg sm:text-xl font-bold">Mobile App Development</h3>
-                  <span className="text-xs sm:text-sm text-gray-600">By David Brown</span>
+                  <h3 className="text-lg sm:text-xl font-bold">
+                    Mobile App Development
+                  </h3>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    By David Brown
+                  </span>
                 </div>
                 <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                   Dive into the world of mobile app development. Learn to build
@@ -508,18 +547,28 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br from-pink-100 to-rose-100">
-                <img src={Graphic} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={Graphic}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">10 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Beginner</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    10 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Beginner
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
                   <h3 className="text-lg sm:text-xl font-bold">
                     Graphic Design for Beginners
                   </h3>
-                  <span className="text-xs sm:text-sm text-gray-600">JULIANA SIlVA</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    JULIANA SIlVA
+                  </span>
                 </div>
                 <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                   Discover the fundamentals of graphic design, including
@@ -534,18 +583,28 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br from-purple-100 to-violet-100">
-                <img src={DEV} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={DEV}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">10 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Intermediate</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    10 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Intermediate
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
                   <h3 className="text-lg sm:text-xl font-bold">
                     Front-End Web Development
                   </h3>
-                  <span className="text-xs sm:text-sm text-gray-600">By Dahss ilyas </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    By Dahss ilyas{" "}
+                  </span>
                 </div>
                 <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                   Become proficient in front-end web development. Learn HTML,
@@ -560,15 +619,25 @@ export default function Home() {
 
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
               <div className="h-48 sm:h-64 bg-gradient-to-br from-cyan-100 to-blue-100">
-                <img src={JS} className="w-full h-full object-cover" loading="lazy" />
+                <img
+                  src={JS}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
               <div className="p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4">
-                  <span className="text-xs sm:text-sm text-gray-600">6 Weeks</span>
-                  <span className="text-xs sm:text-sm text-gray-600">Advance</span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    6 Weeks
+                  </span>
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    Advance
+                  </span>
                 </div>
                 <div className="flex flex-wrap justify-between items-start mb-3 sm:mb-4 gap-2">
-                  <h3 className="text-lg sm:text-xl font-bold">Advanced JavaScript</h3>
+                  <h3 className="text-lg sm:text-xl font-bold">
+                    Advanced JavaScript
+                  </h3>
                   <span className="text-xs sm:text-sm text-gray-600">
                     By Jennifer Wilson
                   </span>
@@ -581,445 +650,6 @@ export default function Home() {
                 <button className="w-full py-2 sm:py-3 border-2 border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition text-sm sm:text-base">
                   Get it Now
                 </button>
-              </div>
-            </div>
-          </div>
-          <div className="max-w-7xl mx-auto px-8 py-20 bg-gray-50">
-            <div className="flex justify-between items-center mb-12">
-              <div>
-                <h1 className="font-bold text-5xl mb-4">Our Testimonials</h1>
-                <p className="text-gray-600 max-w-2xl">
-                  Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam
-                  eget elit id imperdiet et. Cras eu sit dignissim lorem nibh
-                  et. Ac cum eget habitasse in velit fringilla feugiat senectus
-                  in.
-                </p>
-              </div>
-              <button className="px-6 py-3 border-2 border-gray-300 rounded-lg font-semibold hover:bg-white transition">
-                View All
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition">
-                <p className="text-gray-700 mb-8 leading-relaxed">
-                  The web design course provided a solid foundation for me. The
-                  instructors were knowledgeable and supportive, and the
-                  interactive learning environment was engaging. I highly
-                  recommend it!
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-200 to-pink-300"></div>
-                    <span className="font-semibold">Sarah L</span>
-                  </div>
-                  <button className="text-sm font-medium hover:underline">
-                    Read Full Story
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition">
-                <p className="text-gray-700 mb-8 leading-relaxed">
-                  The UI/UX design course exceeded my expectations. The
-                  instructor's expertise and practical assignments helped me
-                  improve my design skills. I feel more confident in my career
-                  now. Thank you!
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-200 to-red-300"></div>
-                    <span className="font-semibold">Jason M</span>
-                  </div>
-                  <button className="text-sm font-medium hover:underline">
-                    Read Full Story
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition">
-                <p className="text-gray-700 mb-8 leading-relaxed">
-                  The mobile app development course was fantastic! The
-                  step-by-step tutorials and hands-on projects helped me grasp
-                  the concepts easily. I'm now building my own app. Great
-                  course!
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-200 to-orange-300"></div>
-                    <span className="font-semibold">Emily R</span>
-                  </div>
-                  <button className="text-sm font-medium hover:underline">
-                    Read Full Story
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:shadow-lg transition">
-                <p className="text-gray-700 mb-8 leading-relaxed">
-                  I enrolled in the graphic design course as a beginner, and it
-                  was the perfect starting point. The instructor's guidance and
-                  feedback improved my design abilities significantly. I'm
-                  grateful for this course!
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-200 to-indigo-300"></div>
-                    <span className="font-semibold">Michael K</span>
-                  </div>
-                  <button className="text-sm font-medium hover:underline">
-                    Read Full Story
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="max-w-7xl mx-auto px-8 py-20 bg-white">
-            <div className="flex justify-between items-start mb-12">
-              <div>
-                <h1 className="font-bold text-5xl mb-4">Our Pricing</h1>
-                <p className="text-gray-600 max-w-2xl">
-                  Lorem ipsum dolor sit amet consectetur. Tempus tincidunt etiam
-                  eget elit id imperdiet et. Cras eu sit dignissim lorem nibh
-                  et. Ac cum eget habitasse in velit fringilla feugiat senectus
-                  in.
-                </p>
-              </div>
-              <div className="flex gap-2 bg-gray-100 p-1 rounded-lg">
-                <button className="px-6 py-2 bg-orange-500 text-white rounded-md font-semibold">
-                  Monthly
-                </button>
-                <button className="px-6 py-2 text-gray-700 rounded-md font-semibold hover:bg-gray-200 transition">
-                  Yearly
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-gray-200 p-12">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div>
-                  <div className="bg-orange-50 text-center py-3 rounded-lg mb-6">
-                    <span className="font-semibold">Free Plan</span>
-                  </div>
-                  <div className="text-center mb-8">
-                    <span className="text-6xl font-bold">$0</span>
-                    <span className="text-gray-600">/month</span>
-                  </div>
-
-                  <div className="mb-8">
-                    <h3 className="font-bold text-xl mb-6 text-center">
-                      Available Features
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Access to selected free courses.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Limited course materials and resources.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Basic community support.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          No certification upon completion.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Ad-supported platform.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-gray-400"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M6 18L18 6M6 6l12 12"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-500">
-                          Access to exclusive Pro Plan community forums.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-gray-300 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-gray-400"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M6 18L18 6M6 6l12 12"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-500">
-                          Early access to new courses and updates.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button className="w-full py-4 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
-                    Get Started
-                  </button>
-                </div>
-
-                <div>
-                  <div className="bg-orange-50 text-center py-3 rounded-lg mb-6">
-                    <span className="font-semibold">Pro Plan</span>
-                  </div>
-                  <div className="text-center mb-8">
-                    <span className="text-6xl font-bold">$79</span>
-                    <span className="text-gray-600">/month</span>
-                  </div>
-
-                  <div className="mb-8">
-                    <h3 className="font-bold text-xl mb-6 text-center">
-                      Available Features
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Unlimited access to all courses.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Unlimited course materials and resources.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Priority support from instructors.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Course completion certificates.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Ad-free experience.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Access to exclusive Pro Plan community forums.
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded border-2 border-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <svg
-                            className="w-4 h-4 text-orange-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700">
-                          Early access to new courses and updates.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button className="w-full py-4 bg-orange-500 text-white rounded-lg font-semibold hover:bg-orange-600 transition">
-                    Get Started
-                  </button>
-                </div>
               </div>
             </div>
           </div>

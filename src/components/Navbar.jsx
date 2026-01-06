@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { useCourse } from "../context/CourseContext";
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logout } = useCourse();
 
   return (
     <>
       <div className="bg-orange-500 w-full p-4">
         <p className="text-center font-bold text-white">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi,
-          nisi maxime.
+          <a href="../Features">Free Courses 🌟 Sale Ends Soon, Get It Now</a>
         </p>
       </div>
 
@@ -39,27 +41,48 @@ export default function Navbar() {
                 <Link to="/">Home</Link>
               </li>
               <li className="cursor-pointer hover:text-orange-500">
-                <Link to="/features">Features</Link>
+                <Link to="/features">Courses</Link>
               </li>
               <li className="cursor-pointer hover:text-orange-500">
                 <Link to="/about">About</Link>
               </li>
-              <li className="cursor-pointer hover:text-orange-500">
-                <Link to="/services">Services</Link>
-              </li>
+
               <li className="cursor-pointer hover:text-orange-500">
                 <Link to="/contact">Contact</Link>
+              </li>
+              <li className="cursor-pointer hover:text-orange-500">
+                <Link to="/community">Community</Link>
               </li>
             </ul>
           </div>
 
           <div className="hidden md:flex gap-3 items-center">
-            <button className="bg-orange-500 text-white px-4 py-2 rounded font-semibold hover:bg-orange-600 transition">
-              Sign Up
-            </button>
-            <button className="border border-orange-500 text-orange-500 px-4 py-2 rounded font-semibold hover:bg-orange-500 hover:text-white transition">
-              Log In
-            </button>
+            {user ? (
+              <div className="flex items-center gap-4">
+                <span className="text-sm text-gray-600">
+                  Hello, {user?.email?.split("@")[0] || "User"}
+                </span>
+                <button
+                  onClick={logout}
+                  className="border border-red-500 text-red-500 px-4 py-2 rounded font-semibold hover:bg-red-500 hover:text-white transition"
+                >
+                  Log Out
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link to="/register">
+                  <button className="bg-orange-500 text-white px-4 py-2 rounded font-semibold hover:bg-orange-600 transition">
+                    Sign Up
+                  </button>
+                </Link>
+                <Link to="/login">
+                  <button className="border border-orange-500 text-orange-500 px-4 py-2 rounded font-semibold hover:bg-orange-500 hover:text-white transition">
+                    Log In
+                  </button>
+                </Link>
+              </>
+            )}
           </div>
 
           <button
@@ -93,7 +116,7 @@ export default function Navbar() {
                 </li>
                 <li>
                   <Link to="/features" className="block hover:text-orange-500">
-                    Features
+                    Courses
                   </Link>
                 </li>
                 <li>
@@ -101,25 +124,41 @@ export default function Navbar() {
                     About
                   </Link>
                 </li>
-                <li>
-                  <Link to="/services" className="block hover:text-orange-500">
-                    Services
-                  </Link>
-                </li>
+
                 <li>
                   <Link to="/contact" className="block hover:text-orange-500">
                     Contact
                   </Link>
                 </li>
+                <li>
+                  <Link to="/community" className="block hover:text-orange-500">
+                    Community
+                  </Link>
+                </li>
               </ul>
 
               <div className="flex flex-col gap-3 p-4 pt-0">
-                <button className="bg-orange-500 text-white px-4 py-2 rounded font-semibold hover:bg-orange-600 transition">
-                  Sign Up
-                </button>
-                <button className="border border-orange-500 text-orange-500 px-4 py-2 rounded font-semibold hover:bg-orange-500 hover:text-white transition">
-                  Log In
-                </button>
+                {user ? (
+                  <button
+                    onClick={logout}
+                    className="w-full border border-red-500 text-red-500 px-4 py-2 rounded font-semibold hover:bg-red-500 hover:text-white transition"
+                  >
+                    Log Out
+                  </button>
+                ) : (
+                  <>
+                    <Link to="/register">
+                      <button className="w-full bg-orange-500 text-white px-4 py-2 rounded font-semibold hover:bg-orange-600 transition">
+                        Sign Up
+                      </button>
+                    </Link>
+                    <Link to="/login">
+                      <button className="w-full border border-orange-500 text-orange-500 px-4 py-2 rounded font-semibold hover:bg-orange-500 hover:text-white transition">
+                        Log In
+                      </button>
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           )}
